@@ -75,8 +75,9 @@ class MedicalPDFGenerator:
         story.append(Spacer(1, 0.3*inch))
         
         # === PATIENT INFORMATION ===
+        age = patient_data.get('age')
         patient_table_data = [
-            ['Patient Name:', patient_data.get('name', 'N/A'), 'Age:', f"{patient_data.get('age', 'N/A')} years"],
+            ['Patient Name:', patient_data.get('name', 'N/A'), 'Age:', f"{age} years" if age is not None else 'Not specified'],
             ['MRN:', patient_data.get('mrn', 'N/A'), 'Gender:', patient_data.get('gender', 'N/A')],
             ['Exam Date:', analysis_data.get('created_at', datetime.now()).strftime('%B %d, %Y'), 
              'Time:', analysis_data.get('created_at', datetime.now()).strftime('%H:%M UTC')]

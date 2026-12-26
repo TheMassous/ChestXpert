@@ -11,7 +11,7 @@ function HeatmapViewer({ heatmapPath }) {
     return (
       <div className="card">
         <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
-          Grad-CAM Heatmap
+          Attention Map
         </h2>
         <div className="bg-yellow-50 border border-yellow-200 text-yellow-800 p-4 rounded-lg">
           <p className="text-sm">⚠️ Heatmap not available or failed to load</p>
@@ -24,14 +24,14 @@ function HeatmapViewer({ heatmapPath }) {
   return (
     <div className="card">
       <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
-        Grad-CAM Heatmap
+        Attention Map
       </h2>
       <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
         AI-generated attention map showing areas of interest
       </p>
       <img
         src={`http://localhost:8000${heatmapPath}`}
-        alt="Grad-CAM Heatmap"
+        alt="Attention map"
         className="w-full rounded-lg border border-gray-200 dark:border-gray-700"
         onError={(e) => {
           console.error('Heatmap failed to load:', heatmapPath);
@@ -40,7 +40,7 @@ function HeatmapViewer({ heatmapPath }) {
       />
       <div className="mt-4 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
         <p className="text-xs text-blue-800 dark:text-blue-300">
-          <strong>Explainability:</strong> Brighter areas indicate regions that influenced the AI's prediction the most.
+          <strong>Explainability:</strong> Warmer areas are the ones the model paid the most attention to.
         </p>
       </div>
     </div>

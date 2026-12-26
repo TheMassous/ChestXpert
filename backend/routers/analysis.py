@@ -426,7 +426,7 @@ async def generate_medical_report(
 ):
     """
     Generate AI-powered PDF medical report for an analysis
-    Uses local BioGPT-Large model for report text generation
+    Uses local BioGPT model for report text generation
     """
     global ai_generator
     
@@ -471,13 +471,14 @@ async def generate_medical_report(
         "name": patient.name,
         "age": age,
         "gender": "Not specified",  # Patient model doesn't have gender field
-        "medical_record_number": f"MRN-{patient.id:06d}"  # Generate from patient ID
+        "mrn": f"MRN-{patient.id:06d}"  # Generate from patient ID
     }
     
     analysis_data = {
+        "id": analysis.id,
         "prediction": analysis.prediction,
         "confidence": analysis.confidence,
-        "priority_level": analysis.priority,  # Use 'priority' not 'priority_level'
+        "priority": analysis.priority,
         "validation_status": analysis.validation_status or "Pending",
         "created_at": analysis.created_at,
         "heatmap_path": analysis.heatmap_path

@@ -1,300 +1,132 @@
-# ChestXpert
+<div align="center">
 
-A comprehensive AI-powered medical imaging analysis platform for chest X-ray diagnosis and triage prioritization.
+<img src="docs/images/banner.webp" alt="ChestXpert reads chest X-rays, puts likely pneumonia first and shows where the model looked" width="100%">
 
-## Project Overview
+![PyTorch](https://img.shields.io/badge/PyTorch-101326?logo=pytorch&logoColor=ee4c2c)
+![Hugging Face](https://img.shields.io/badge/Hugging_Face-101326?logo=huggingface&logoColor=ffd21e)
+![FastAPI](https://img.shields.io/badge/FastAPI-101326?logo=fastapi&logoColor=009688)
+![React](https://img.shields.io/badge/React_18-101326?logo=react&logoColor=61dafb)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-101326?logo=tailwindcss&logoColor=38bdf8)
+![SQLite](https://img.shields.io/badge/SQLite-101326?logo=sqlite&logoColor=4f8fcf)
 
-This system provides automated pneumonia detection from chest X-ray images using deep learning, with features including AI-powered attention heatmaps, triage prioritization, physician validation workflows, and automated medical report generation.
+**[See it on my portfolio →](https://adem-massous.dev/#chestxpert)**
 
-## Core Features
+</div>
 
-### 1. AI-Powered Image Analysis
-- **Binary Pneumonia Detection**: Classifies chest X-rays as Normal or Pneumonia
-- **Vision Transformer Model**: Uses state-of-the-art ViT architecture fine-tuned for chest X-ray analysis
-- **Confidence Scoring**: Provides prediction confidence levels (0-100%)
-- **Batch Processing**: Supports multiple image uploads and analysis
+> [!IMPORTANT]
+> ChestXpert is an educational project, not a medical device. Don't use it to make decisions about a patient.
 
-### 2. Attention Heatmap Visualization
-- **Grad-CAM Integration**: Generates attention heatmaps showing AI focus areas
-- **Visual Interpretation**: Highlights regions of interest in X-ray images
-- **Side-by-Side Comparison**: Original X-ray and heatmap displayed together
-- **Automatic Fallback**: Creates alternative visualizations if attention fails
+## Why ChestXpert
 
-### 3. Intelligent Triage System
-- **Priority Classification**: Automatically assigns Critical, Urgent, or Normal priority
-- **Confidence-Based Logic**: Higher confidence pneumonia cases flagged as Critical (>70%)
-- **Dashboard Organization**: Cases sorted by priority level for efficient workflow
-- **Color-Coded Badges**: Visual priority indicators (red/yellow/green)
+When X-rays pile up, urgent cases should come first. ChestXpert looks at each chest X-ray, estimates whether it shows pneumonia and suggests an order. The radiologist makes the final call.
 
-### 4. Validation Workflow
-- **Three-State System**: Pending, Validated, Rejected status tracking
-- **Radiologist Review**: Medical professionals can validate or reject AI findings
-- **Validation Notes**: Optional comments for decision documentation
-- **Audit Trail**: Timestamp and validator tracking for all validations
+Everything runs on your own computer: the images, the patients and the models. Internet access is only needed to download the models the first time.
 
-### 5. AI-Generated Medical Reports
-- **Local LLM Integration**: Uses BioGPT-Large for medical text generation
-- **Professional PDF Format**: Hospital-grade report layout with branding
-- **Comprehensive Sections**: Clinical impression, detailed findings, recommendations
-- **Image Inclusion**: X-ray and heatmap embedded in report
-- **One-Click Generation**: Automatic report creation from analysis data
+## What it does
 
-### 6. Patient Management
-- **Patient Records**: Name, birth date, and notes tracking
-- **Analysis History**: Complete timeline of all patient X-rays and results
-- **Privacy-First**: Local database storage, no cloud data transmission
-- **Bulk Operations**: Multi-select delete functionality
+<table>
+<tr>
+<td width="50%"><img src="docs/images/dashboard.webp" alt="The dashboard, with cases sorted from critical to normal"><br><b>Sorts the cases.</b> Likely pneumonia goes to the top, with the model's confidence next to each result.</td>
+<td width="50%"><img src="docs/images/upload.webp" alt="The result shown after uploading an X-ray"><br><b>Analyzes an X-ray.</b> Pick a patient, upload an image and get the result with both probabilities.</td>
+</tr>
+<tr>
+<td><img src="docs/images/analysis.webp" alt="An X-ray, its attention map and the validation buttons"><br><b>Shows where the model looked.</b> An attention map is laid over the X-ray, and the radiologist validates or rejects the result.</td>
+<td><img src="docs/images/report.webp" alt="A generated PDF report"><br><b>Writes a PDF report.</b> It gathers the X-ray, the attention map, the result and its priority.</td>
+</tr>
+</table>
 
-## Technology Stack
+## How it works
 
-### Backend
-
-#### Framework & API
-- **FastAPI**: Modern Python web framework for REST API
-- **Uvicorn**: ASGI server with auto-reload support
-- **Pydantic**: Data validation and settings management
-- **Python-Jose**: JWT token authentication
-
-#### Database
-- **SQLAlchemy**: ORM for database operations
-- **SQLite**: Lightweight relational database
-- **Alembic**: Database migration management
-
-#### AI/ML Stack
-- **PyTorch 2.6+**: Deep learning framework
-- **Transformers 4.46+**: Hugging Face model library
-- **Timm**: Vision model utilities
-- **Model**: `nickmuchi/vit-finetuned-chest-xray-pneumonia`
-  - Architecture: Vision Transformer (ViT)
-  - Training: Fine-tuned on chest X-ray pneumonia dataset
-  - Classes: Normal, Pneumonia
-  - Input Size: 224x224 RGB images
-
-#### Report Generation
-- **BioGPT-Large**: Medical language model for report text
-  - Model: `microsoft/BioGPT`
-  - Size: ~1.5GB
-  - Device: Auto-detect GPU/CPU
-  - Purpose: Generate clinical impressions and recommendations
-- **ReportLab**: Professional PDF generation
-- **Pillow**: Image processing for PDF embedding
-- **Sacremoses**: BioGPT tokenizer dependency
-
-#### Image Processing
-- **OpenCV**: Computer vision operations
-- **Matplotlib**: Heatmap visualization and plotting
-- **Scikit-learn**: Additional ML utilities
-
-### Frontend
-
-#### Core Framework
-- **React 18**: Component-based UI library
-- **Vite**: Fast build tool and dev server
-- **React Router**: Client-side routing
-
-#### Styling
-- **Tailwind CSS**: Utility-first CSS framework
-- **Custom Components**: Reusable UI elements
-- **Dark Mode Support**: Theme switching capability
-
-#### State Management
-- **React Hooks**: useState, useEffect for local state
-- **Context API**: Global authentication state
-- **Local Storage**: JWT token persistence
-
-#### HTTP Client
-- **Axios**: Promise-based HTTP client
-- **Interceptors**: Automatic token attachment and error handling
-
-## System Architecture
-
-### Request Flow
-1. User uploads X-ray image via React frontend
-2. FastAPI receives image, creates patient record
-3. Vision Transformer analyzes image
-4. GradCAM generates attention heatmap
-5. Priority level calculated based on prediction + confidence
-6. Results stored in SQLite database
-7. Response sent to frontend with image URLs
-8. Dashboard displays results with validation options
-9. Optional: Generate AI-powered PDF report
-
-### Security
-- **JWT Authentication**: Token-based user authentication
-- **Password Hashing**: Bcrypt for secure password storage
-- **CORS Protection**: Configured for localhost development
-- **Input Validation**: Pydantic schemas for all API requests
-- **File Type Validation**: Image format checking on upload
-
-### Data Storage
-```
-data/
-├── uploads/          # Original X-ray images
-├── heatmaps/         # Generated attention heatmaps
-└── reports/          # AI-generated PDF reports
-
-backend/
-└── medical_triage.db # SQLite database
+```mermaid
+flowchart LR
+    UI["Web app<br/>React"] <--> API["API<br/>FastAPI"]
+    API <--> DB[(SQLite)]
+    API --> VIT["Vision Transformer<br/>normal or pneumonia"]
+    VIT --> MAP["Attention map"]
+    VIT --> PRIO["Priority"]
+    API --> GPT["BioGPT<br/>report text"]
+    GPT --> PDF["PDF report"]
+    MAP --> PDF
 ```
 
-## Database Schema
+1. **Predict.** A pretrained Vision Transformer gives two probabilities: normal and pneumonia.
+2. **Prioritize.** Pneumonia above 70% confidence is critical, and any other pneumonia is urgent. The rest is normal.
+3. **Explain.** The attention of the model's last layer becomes a color map: warm areas are the ones it looked at most.
+4. **Report.** BioGPT, a medical language model, writes the clinical impression. If its answer is unusable, a plain sentence replaces it.
 
-### Users Table
-- id, name, email, password_hash, role, created_at
-- Relationships: validated_analyses
+## Results
 
-### Patients Table
-- id, name, birth_date, notes, created_at
-- Relationships: images
+I ran the model on the 624 test images of the public [chest X-ray dataset](https://huggingface.co/datasets/hf-vision/chest-xray-pneumonia), with the same settings as the app:
 
-### Images Table
-- id, patient_id, filepath, original_filename, upload_date, image_type
-- Relationships: patient, analysis
+| | Predicted normal | Predicted pneumonia |
+|---|---|---|
+| **Normal** (234) | 218 | 16 |
+| **Pneumonia** (390) | 13 | 377 |
 
-### Analysis Results Table
-- id, image_id, prediction, confidence, all_probabilities
-- priority, priority_score, heatmap_path
-- validated, validation_status, validated_by, validation_notes, validation_date
-- created_at, updated_at
-- Relationships: image, validator
+That is **95.4% correct**, with 97% of the pneumonia cases found. Real use would be harder:
 
-## Model Performance
+- The images come from a single hospital and from children aged one to five.
+- The model's author reports 95.5% on an evaluation set they also used while training, so these figures are probably optimistic.
+- The model only knows two answers. It can't detect anything else, such as a fracture or a tumor.
+- Sometimes the attention map lights up the edges of the image rather than the lungs. It's a clue, not proof.
+- The findings and recommendations in the PDF are standard texts chosen from the result. The model doesn't check the heart, the bones or the pleura.
 
-### Vision Transformer
-- **Accuracy**: High accuracy on pneumonia detection
-- **Speed**: ~2-5 seconds per image on GPU, ~10-15 seconds on CPU
-- **Input**: 224x224 RGB chest X-ray images
-- **Output**: Binary classification with confidence scores
+## Run it
 
-### BioGPT Report Generation
-- **Quality**: Medical-grade text with clinical terminology
-- **Speed**: 30-60 seconds first run (model download), ~10-20 seconds subsequent
-- **Fallback**: Template-based reports if LLM fails
-- **Device Support**: CUDA GPU or CPU inference
+You need Python 3.11 and Node.js 22.12 or newer (20.19+ also works). A graphics card is optional.
 
-## API Endpoints
+**1. Start the API**
 
-### Authentication
-- `POST /auth/register` - Create new user account
-- `POST /auth/login` - Login and receive JWT token
-- `GET /auth/me` - Get current user info
-
-### Analysis
-- `POST /analysis/upload` - Upload X-ray image
-- `POST /analysis/run` - Run AI analysis
-- `GET /analysis/triage` - Get triage dashboard data
-- `GET /analysis/{id}` - Get analysis details
-- `PUT /analysis/{id}/validate` - Validate/reject analysis
-- `DELETE /analysis/{id}` - Delete analysis and files
-- `POST /analysis/{id}/generate-report` - Generate PDF report
-
-### Patients
-- `POST /patients` - Create patient record
-- `GET /patients` - List all patients
-- `GET /patients/{id}` - Get patient details
-
-## Installation & Setup
-
-### Prerequisites
-- Python 3.10+
-- Node.js 16+
-- GPU with CUDA (optional, for faster inference)
-
-### Backend Setup
 ```bash
-cd backend
+git clone https://github.com/TheMassous/ChestXpert.git
+cd ChestXpert/backend
 python -m venv venv
-venv\Scripts\activate  # Windows
+source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-python setup.py  # Initialize database
-uvicorn main:app --reload
+python setup.py                 # creates the folders, .env, database and demo account
+uvicorn main:app
 ```
 
-### Frontend Setup
+**2. Start the web app**, in a second terminal
+
 ```bash
-cd frontend
+cd ChestXpert/frontend
 npm install
 npm run dev
 ```
 
-### First Run Notes
-- BioGPT model downloads automatically (~1.5GB) on first report generation
-- ViT model downloads from Hugging Face on first analysis
-- Create initial user via `/auth/register` endpoint
+Open http://localhost:5173 and log in with the demo account: `doctor@hospital.com` / `secure123`.
 
-## Development Environment
+The first analysis downloads the Vision Transformer, and the first report downloads BioGPT (about 1.5 GB). Before you put the app on a network, set your own `SECRET_KEY` in `backend/.env` and remove the demo account.
 
-### Backend (Port 8000)
-- API Documentation: http://localhost:8000/docs
-- ReDoc: http://localhost:8000/redoc
-- Auto-reload enabled for code changes
+To run the tests:
 
-### Frontend (Port 5173)
-- Development Server: http://localhost:5173
-- Hot Module Replacement (HMR) enabled
+```bash
+cd backend
+python -m pytest tests
+```
 
-## Key Design Decisions
+## Inside the repository
 
-### Local-First Architecture
-- All data stored locally, no cloud dependencies
-- Privacy-compliant for medical data
-- Offline-capable after initial model downloads
+| Folder | Role |
+|---|---|
+| `backend/routers` | API: login, patients, analyses and reports |
+| `backend/services` | Prediction, attention map, report text and PDF |
+| `backend/tests` | API tests |
+| `frontend/src` | Web app: login, dashboard, upload and analysis pages |
+| `data` | X-rays, attention maps and reports, stored locally |
 
-### GPU/CPU Flexibility
-- Automatic device detection (CUDA/CPU)
-- Graceful degradation on CPU-only systems
-- Performance warnings for slower hardware
-
-### Binary Classification Choice
-- Focused on pneumonia detection accuracy
-- Simpler than multi-disease models
-- Better calibration than 14-disease alternatives
-- Easier validation workflow for radiologists
-
-### Validation Workflow
-- Three-state system balances simplicity and functionality
-- Pending default prevents false confidence
-- Notes field for documentation without complexity
-
-### Report Generation Strategy
-- Local LLM avoids API costs and privacy concerns
-- Template fallback ensures reliability
-- Professional PDF format for clinical use
-
-## Future Enhancements
-
-### Potential Features
-- Multi-disease classification support
-- DICOM format support
-- Integration with PACS systems
-- Mobile app for field use
-- Batch report generation
-- Advanced analytics dashboard
-- Model performance tracking
-- User role management (admin, radiologist, technician)
-
-### Technical Improvements
-- Model fine-tuning on custom datasets
-- Real-time analysis streaming
-- Automated model updates
-- Performance monitoring
-- Load balancing for production
-- Docker containerization
-- CI/CD pipeline setup
-
-## License & Usage
-
-This project is for educational and research purposes. Medical use requires appropriate validation, regulatory approval, and clinical oversight.
+The API documentation is at http://localhost:8000/docs while the server is running.
 
 ## Credits
 
-- Vision Transformer Model: nickmuchi/vit-finetuned-chest-xray-pneumonia
-- Medical Language Model: Microsoft BioGPT
-- Framework: FastAPI, React
-- UI Components: Tailwind CSS
+- Prediction model: [vit-finetuned-chest-xray-pneumonia](https://huggingface.co/nickmuchi/vit-finetuned-chest-xray-pneumonia) by nickmuchi (Apache 2.0). I didn't train it.
+- Report text: [BioGPT](https://huggingface.co/microsoft/BioGPT) by Microsoft.
+- X-rays in the pictures: Kermany et al., Guangzhou Women and Children's Medical Center, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The heatmaps were added by ChestXpert, and the patient names are made up.
 
----
+The code is under the [MIT license](LICENSE), with a medical disclaimer.
 
-**Version**: 1.0.0  
-**Last Updated**: December 2025  
-**Status**: Production-Ready
+## Author
+
+**Adem Massous**, engineering student in AI, data and computer science at EILCO.
+[Portfolio](https://adem-massous.dev) · [LinkedIn](https://www.linkedin.com/in/ademmassous/) · [GitHub](https://github.com/TheMassous)

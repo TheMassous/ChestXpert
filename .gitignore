@@ -91,3 +91,6 @@ test_heatmaps/
 # Hugging Face Cache
 .cache/
 transformers_cache/
+
+# Generated reports
+data/reports/*.pdf

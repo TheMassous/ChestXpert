@@ -131,9 +131,7 @@ def print_next_steps():
     print("   Email: doctor@hospital.com")
     print("   Password: secure123\n")
     print("📚 Documentation:")
-    print("   - README.md - Full documentation")
-    print("   - QUICKSTART.md - Quick start guide")
-    print("   - ARCHITECTURE.md - System architecture\n")
+    print("   - README.md\n")
     print("🔒 Privacy Notice:")
     print("   All data is processed locally. No cloud transfer.\n")
 

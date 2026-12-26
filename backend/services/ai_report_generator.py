@@ -129,6 +129,10 @@ Clinical impression:"""
         prediction = analysis_data.get('prediction', 'Unknown')
         confidence = analysis_data.get('confidence', 0) * 100
         
+        # BioGPT sometimes returns almost nothing (".", "(1)."): use a plain sentence instead
+        if len(re.findall(r'[A-Za-z]{3,}', clinical_impression)) < 2:
+            clinical_impression = f"Model result: {prediction} (AI confidence: {confidence:.1f}%). To be confirmed by a radiologist."
+        
         if prediction.lower() == 'pneumonia':
             detailed_findings = f"""• Lung Fields: Airspace opacity consistent with pneumonic consolidation detected (AI confidence: {confidence:.1f}%).
 • Cardiac Silhouette: Within normal limits.
